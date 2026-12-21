@@ -4,6 +4,7 @@ Static Swagger UI site documenting every backend route of [AgroSentinel](https:/
 
 - **[index.html](index.html):** Swagger UI over the spec. It runs offline, with no CDN.
 - **[openapi.yaml](openapi.yaml) / [openapi.json](openapi.json):** the OpenAPI 3.1 spec, 31 paths and 35 operations. Import it into Postman, Insomnia or any Swagger tool.
+- **[TESTING.md](TESTING.md):** how to check every call: the automatic `npm run api-check`, and a role-by-role manual checklist for Swagger UI and curl with the expected answers.
 - **[API.md](API.md):** a readable reference for every call: auth, parameters, request fields and rules, examples, responses and error codes, plus curl examples.
 
 ## What the API covers
@@ -48,7 +49,7 @@ npm install && npm run db:setup && npm run dev
 The spec is generated from the app's Zod schemas (`lib/openapi.ts`), and a test in the app fails if a route is not documented. After an API change:
 
 ```bash
-./sync.sh ../agro-sentinel-lite   # runs `npm run openapi` there and copies the three files here
+./sync.sh ../agro-sentinel-lite   # runs `npm run openapi` there and copies the spec, API.md and TESTING.md here
 git commit -am "docs: refresh API spec" && git push
 ```
 
