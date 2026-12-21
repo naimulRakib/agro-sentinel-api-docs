@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AgroSentinel API documentation</title>
+  <meta name="description" content="OpenAPI 3.1 reference for every AgroSentinel backend route, in Swagger UI." />
+  <link rel="stylesheet" href="swagger-ui/swagger-ui.css" />
+  <style>
+    :root { --ink: #10231a; --muted: #4b5f55; --leaf: #1f7a4a; --line: #dfe7e2; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: #f6f8f7; }
+    header { background: var(--ink); color: #fff; }
+    .wrap { max-width: 1460px; margin: 0 auto; padding: 0 20px; }
+    .top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; padding: 22px 20px 18px; }
+    .eyebrow { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #9fd8b6; margin: 0 0 4px; }
+    h1 { margin: 0; font-size: 26px; }
+    nav a { color: #fff; margin-left: 16px; font-size: 14px; text-decoration: none; border-bottom: 1px solid #ffffff55; }
+    nav a:hover { border-color: #fff; }
+    .note { background: #fff; border: 1px solid var(--line); border-radius: 12px; margin: 20px 0 0; padding: 14px 18px; font-size: 14px; line-height: 1.55; color: var(--muted); }
+    .note b { color: var(--ink); }
+    .note code { background: #eef3f0; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+    #swagger-ui { background: #fff; border: 1px solid var(--line); border-radius: 12px; margin: 20px 0 40px; padding-bottom: 20px; }
+    .swagger-ui .topbar { display: none; }
+    footer { color: var(--muted); font-size: 13px; padding: 0 0 30px; }
+    footer a { color: var(--leaf); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <div>
+        <p class="eyebrow">Team Green Hydra · Aethermind 2026</p>
+        <h1>AgroSentinel API</h1>
+      </div>
+      <nav>
+        <a href="openapi.yaml">openapi.yaml</a>
+        <a href="openapi.json">openapi.json</a>
+        <a href="https://github.com/naimulRakib/agro-sentinel-api-docs/blob/main/API.md">Reference (API.md)</a>
+        <a href="https://github.com/naimulRakib/agro-sentinel-lite">App source</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="note">
+      <b>Every backend route of the AgroSentinel app, documented in OpenAPI 3.1.</b>
+      App users sign in with a session cookie from <code>POST /api/auth/login</code>; partners send an <code>x-api-key</code> header.
+      Errors are always <code>{"error": "&lt;code&gt;"}</code>.
+      This page is a static copy for reading, so <b>Try it out</b> is off here.
+      To call the APIs live, run the app (<code>npm run dev</code>) and open <code>/api-docs</code> on it,
+      where the demo login <code>farmer1@gmail.com</code> / <code>12345678</code> works.
+    </div>
+    <div id="swagger-ui"></div>
+  </main>
+  <footer class="wrap">
+    Rendered with <a href="https://github.com/swagger-api/swagger-ui">Swagger UI</a> 5.36.0 (Apache-2.0, see <a href="swagger-ui/LICENSE">LICENSE</a> and <a href="swagger-ui/NOTICE">NOTICE</a>).
+    The spec is generated from the app's Zod schemas; see the app's <code>lib/openapi.ts</code>.
+  </footer>
+  <script src="swagger-ui/swagger-ui-bundle.js"></script>
+  <script>
+    window.ui = SwaggerUIBundle({
+      url: 'openapi.json',
+      dom_id: '#swagger-ui',
+      deepLinking: true,
+      docExpansion: 'list',
+      defaultModelsExpandDepth: 0,
+      displayOperationId: false,
+      supportedSubmitMethods: [],
+    })
+  </script>
+</body>
+</html>
