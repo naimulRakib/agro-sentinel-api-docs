@@ -29,7 +29,11 @@ Static Swagger UI site documenting every backend route of [AgroSentinel](https:/
 
 ## Try it live
 
-This site is read-only, so *Try it out* is switched off: there is no backend behind a static page. To call the APIs, run the app and open its own Swagger page:
+**Live demo copy (Demo Day, 21 December 2026):** https://russia-inn-huntington-carolina.trycloudflare.com/api-docs
+
+This is a temporary link to a demo copy of the app running on the team's laptop. It has its own demo data, and photo analysis falls back to the offline result. Sign in with `POST /api/auth/login` (for example `farmer1@gmail.com` / `12345678`); the browser keeps the cookie for the other calls. The link only works while that laptop is on, and it changes if the tunnel restarts. If it doesn't open, run the app yourself as shown below.
+
+This site itself is read-only, so *Try it out* is switched off: there is no backend behind a static page. To call the APIs on your own machine, run the app and open its own Swagger page:
 
 ```bash
 git clone https://github.com/naimulRakib/agro-sentinel-lite && cd agro-sentinel-lite
